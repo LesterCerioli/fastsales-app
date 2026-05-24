@@ -18,6 +18,25 @@
     --foreground: #ededed;
   }
 }
+@keyframes carousel-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-carousel-scroll {
+  animation: carousel-scroll 20s linear infinite;
+  width: max-content;
+}
+
+
+.animate-carousel-scroll:hover {
+  animation-play-state: paused;
+}
+
 
 body {
   background: var(--background);
