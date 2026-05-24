@@ -1,65 +1,357 @@
-import Image from "next/image";
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight, Truck, RefreshCw, Shield, Zap } from 'lucide-react';
 
-export default function Home() {
+import Header from '../components/Header';
+import Footer from '../components/Footer';
+import ProductCard from '../components/ProductCard';
+import { Product, ProductCategory } from './types';
+
+export default function HomePage() {
+  const featured = getFeaturedProducts();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <Header />
+
+      <main>
+
+        <section className="relative bg-[#1a1f5e] text-white overflow-hidden min-h-[80vh] 
+          flex items-center">
+
+          <div className="absolute inset-0 opacity-5"
+            style={{
+              backgroundImage: `radial-gradient(circle at 25% 25%, #e84c2b 0%, transparent 50%), 
+                radial-gradient(circle at 75% 75%, #c9a84c 0%, transparent 50%)`,
+            }}
+          />
+
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 
+            grid md:grid-cols-2 gap-12 items-center">
+            <div className="animate-fade-in-up">
+              <div className="inline-flex items-center gap-2 bg-[#e84c2b] px-3 py-1 
+                text-xs font-semibold uppercase tracking-widest mb-6">
+                <Zap size={12} />
+                New Collection 2026
+              </div>
+              <h1 className="font-display text-5xl md:text-7xl leading-tight mb-6">
+                Style That<br />
+                <span className="text-[#e84c2b]">Moves</span> With<br />
+                You.
+              </h1>
+              <p className="font-body text-white/70 text-lg mb-8 max-w-md leading-relaxed">
+                From bold evening gowns to everyday essentials — curated fashion 
+                with lightning-fast delivery across the USA.
+              </p>
+              <div className="flex gap-4">
+                <Link href="/shop" className="btn-primary inline-flex items-center gap-2">
+                  Shop Now <ArrowRight size={16} />
+                </Link>
+                <Link href="/shop?badge=sale" className="btn-secondary inline-flex items-center gap-2 
+                  border-white text-white hover:bg-white hover:text-[#1a1f5e]">
+                  View Sale
+                </Link>
+              </div>
+            </div>
+
+            <div className="relative h-[500px] animate-fade-in-up animate-delay-200">
+              <div className="absolute inset-0 grid grid-cols-2 gap-3">
+                <div className="relative rounded-sm overflow-hidden">
+                  <Image
+                    src="/assets/dress.png"
+                    alt="Featured Dress"
+                    fill
+                    className="object-cover"
+                    priority
+                  />
+                </div>
+                <div className="grid grid-rows-2 gap-3">
+                  <div className="relative rounded-sm overflow-hidden">
+                    <Image
+                      src="/assets/tshirt.jpeg"
+                      alt="Adventure Tee"
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="relative rounded-sm overflow-hidden">
+                    <Image
+                      src="/assets/short3.png"
+                      alt="Chino Shorts"
+                      fill
+                      className="object-cover object-top"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <section className="bg-white border-y border-[#1a1f5e]/10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+              {[
+                { icon: Truck, label: 'Free Shipping', sub: 'Orders over $75' },
+                { icon: RefreshCw, label: 'Free Returns', sub: '30-day policy' },
+                { icon: Shield, label: 'Secure Payment', sub: 'SSL encrypted' },
+                { icon: Zap, label: 'Fast Delivery', sub: '2–5 business days' },
+              ].map(({ icon: Icon, label, sub }) => (
+                <div key={label} className="flex flex-col items-center gap-2 py-4">
+                  <Icon size={28} className="text-[#e84c2b]" />
+                  <span className="font-semibold text-[#1a1f5e] text-sm font-body">
+                    {label}
+                  </span>
+                  <span className="text-xs text-gray-400 font-body">{sub}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 overflow-hidden">
+          <h2 className="section-title text-center mb-12">Shop by Category</h2>
+
+          
+          <div className="relative w-full overflow-hidden">
+            {/* Faixa que anima infinitamente */}
+            <div className="flex gap-6 animate-carousel-scroll hover:[animation-play-state:paused]">
+              
+              {[
+                {
+                  label: 'Dresses',
+                  href: '/shop?category=dresses',
+                  image: '/assets/dress3.png',
+                  count: 4,
+                },
+                {
+                  label: 'Shorts',
+                  href: '/shop?category=shorts',
+                  image: '/assets/short2.png',
+                  count: 3,
+                },
+                {
+                  label: 'T-Shirts',
+                  href: '/shop?category=tshirts',
+                  image: '/assets/tshirt.jpeg',
+                  count: 1,
+                },
+              ].map((cat) => (
+                <Link
+                  key={cat.label}
+                  href={cat.href}
+                  className="relative group overflow-hidden aspect-[4/5] block shrink-0 w-[300px] md:w-[350px]"
+                >
+                  <Image
+                    src={cat.image}
+                    alt={cat.label}
+                    fill
+                    className="object-cover group-hover:scale-110 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1a1f5e]/80 
+                    via-[#1a1f5e]/20 to-transparent" />
+                  <div className="absolute bottom-0 left-0 p-6">
+                    <h3 className="font-display text-3xl text-white mb-1">{cat.label}</h3>
+                    <p className="text-white/70 text-sm font-body mb-3">
+                      {cat.count} styles
+                    </p>
+                    <span className="inline-flex items-center gap-2 text-white text-sm 
+                      font-semibold font-body group-hover:gap-4 transition-all">
+                      Shop Now <ArrowRight size={14} />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+
+              
+              {[
+                {
+                  label: 'Dresses',
+                  href: '/shop?category=dresses',
+                  image: '/assets/dress3.png',
+                  count: 4,
+                },
+                {
+                  label: 'Shorts',
+                  href: '/shop?category=shorts',
+                  image: '/assets/short2.png',
+                  count: 3,
+                },
+                {
+                  label: 'T-Shirts',
+                  href: '/shop?category=tshirts',
+                  image: '/assets/tshirt.jpeg',
+                  count: 1,
+                },
+              ].map((cat) => (
+                <Link
+                  key={`dup-${cat.label}`}
+                  href={cat.href}
+                  className="relative group overflow-hidden aspect-[4/5] block shrink-0 w-[300px] md:w-[350px]"
+                >
+                  <Image
+                    src={cat.image}
+                    alt={cat.label}
+                    fill
+                    className="object-cover group-hover:scale-110 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1a1f5e]/80 
+                    via-[#1a1f5e]/20 to-transparent" />
+                  <div className="absolute bottom-0 left-0 p-6">
+                    <h3 className="font-display text-3xl text-white mb-1">{cat.label}</h3>
+                    <p className="text-white/70 text-sm font-body mb-3">
+                      {cat.count} styles
+                    </p>
+                    <span className="inline-flex items-center gap-2 text-white text-sm 
+                      font-semibold font-body group-hover:gap-4 transition-all">
+                      Shop Now <ArrowRight size={14} />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+        
+
+        <section className="bg-white py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-end justify-between mb-12">
+              <div>
+                <p className="text-[#e84c2b] text-sm font-semibold uppercase tracking-widest 
+                  mb-2 font-body">
+                  Handpicked for You
+                </p>
+                <h2 className="section-title">Featured Pieces</h2>
+              </div>
+              <Link
+                href="/shop"
+                className="hidden md:inline-flex items-center gap-2 text-[#1a1f5e] 
+                  font-semibold hover:text-[#e84c2b] transition-colors font-body text-sm uppercase tracking-wide"
+              >
+                View All <ArrowRight size={16} />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+              {featured.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+
+            <div className="text-center mt-10 md:hidden">
+              <Link href="/shop" className="btn-primary inline-flex items-center gap-2">
+                View All Products <ArrowRight size={16} />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+
+        <section className="relative bg-[#1a1f5e] overflow-hidden py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 
+            grid md:grid-cols-2 gap-12 items-center">
+            <div className="relative h-80">
+              <Image
+                src="/assets/dress2.jpg"
+                alt="Evening Collection"
+                fill
+                className="object-cover object-top"
+              />
+            </div>
+            <div className="text-white">
+              <p className="text-[#c9a84c] text-sm font-semibold uppercase tracking-widest mb-3 font-body">
+                Evening Collection
+              </p>
+              <h2 className="font-display text-5xl leading-tight mb-4">
+                Made for<br />Unforgettable<br />Moments.
+              </h2>
+              <p className="text-white/60 font-body leading-relaxed mb-8">
+                From intimate dinners to grand galas — our evening gowns combine opulent 
+                embroidery, luxe fabrics, and flattering silhouettes.
+              </p>
+              <Link
+                href="/shop?category=dresses"
+                className="btn-primary inline-flex items-center gap-2"
+              >
+                Explore Dresses <ArrowRight size={16} />
+              </Link>
+            </div>
+          </div>
+        </section>
       </main>
-    </div>
+
+      <Footer />
+    </>
   );
+}
+
+function getFeaturedProducts(): Product[] {
+  return [
+    {
+      id: '1',
+      name: 'Floral Maxi Dress',
+      price: 89.99,
+      originalPrice: 129.99,
+      description: 'Beautiful floral maxi dress perfect for summer occasions.',
+      category: 'dresses',
+      image: '/assets/dress.png',
+      images: ['/assets/dress.png', '/images/dress2.jpg', '/images/dress3.png'],
+      sizes: ['XS', 'S', 'M', 'L', 'XL'],
+      colors: ['Red', 'Blue', 'Green'],
+      badge: 'sale',
+      rating: 4.8,
+      reviewCount: 124,
+      inStock: true,
+    },
+    {
+      id: '2',
+      name: 'Premium Cotton T-Shirt',
+      price: 29.99,
+      originalPrice: 49.99,
+      description: 'Soft, breathable cotton t-shirt for everyday comfort.',
+      category: 'tshirts',
+      image: '/assets/tshirt.png',
+      images: ['/assets/tshirt.png'],
+      sizes: ['S', 'M', 'L', 'XL'],
+      colors: ['White', 'Black', 'Gray'],
+      badge: 'bestseller',
+      rating: 4.9,
+      reviewCount: 342,
+      inStock: true,
+    },
+    {
+      id: '3',
+      name: 'Linen Blend Shorts',
+      price: 49.99,
+      originalPrice: 69.99,
+      description: 'Comfortable linen blend shorts for warm weather.',
+      category: 'shorts',
+      image: '/assets/short2.png',
+      images: ['/assets/short2.png', '/images/short3.png'],
+      sizes: ['28', '30', '32', '34', '36'],
+      colors: ['Beige', 'Navy', 'Black'],
+      rating: 4.7,
+      reviewCount: 89,
+      inStock: true,
+    },
+    {
+      id: '4',
+      name: 'Evening Gown',
+      price: 199.99,
+      originalPrice: 299.99,
+      description: 'Elegant evening gown for special occasions.',
+      category: 'dresses',
+      image: '/assets/dress2.jpg',
+      images: ['/assets/dress2.jpg', '/assets/dress.png'],
+      sizes: ['XS', 'S', 'M', 'L'],
+      colors: ['Black', 'Navy', 'Burgundy'],
+      badge: 'new',
+      rating: 5.0,
+      reviewCount: 45,
+      inStock: true,
+    },
+  ];
 }
